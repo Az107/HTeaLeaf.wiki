@@ -1,7 +1,7 @@
 TeaLeaf includes a built-in mini transcompiler that allows you to **generate and embed JavaScript directly from Python**.  
 This makes it possible to interact with the browser DOM or call client-side APIs without leaving Python syntax.
 
-## 🧩 `JSCode`: Writing JavaScript inline
+## `JSCode`: Writing JavaScript inline
 
 `JSCode` represents a reference to a JavaScript expression or object.  
 It can be used anywhere inside TeaLeaf elements, event handlers, or custom scripts.
