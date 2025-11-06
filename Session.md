@@ -39,3 +39,12 @@ def login(session, req: HttpRequest):
     session.userName = user["userName"]
     return redirect("/")
 ```
+
+## Security notes
+- Sessions are identified only by a cookie; if the cookie is deleted, the session resets.
+- Currently, sessions are not persisted (they live only in server memory).
+
+## Future features:
+- Persisting sessions
+- Session expiration time
+- Signed/encrypted cookies
