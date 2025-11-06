@@ -1,5 +1,3 @@
-# Declarative HTML Elements
-
 TeaLeaf provides a **declarative Python API** for building HTML pages — no templates, no strings.  
 Each HTML tag is represented by a Python function, and attributes, styles, or child elements are defined using a clean, chainable syntax.
 
