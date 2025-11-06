@@ -1,4 +1,4 @@
-# Welcome to the TeaLeaf!
+
 > [!WARNING]  
 > TeaLeaf is still in early development, at the moment not exist a public package and its not recommended for production yet
 
