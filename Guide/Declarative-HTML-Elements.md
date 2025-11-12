@@ -1,4 +1,4 @@
-TeaLeaf provides a **declarative Python API** for building HTML pages — no templates, no strings.  
+TeaLeaf provides a **declarative Python API** for building HTML pages — no templates, no strings.
 Each HTML tag is represented by a Python function, and attributes, styles, or child elements are defined using a clean, chainable syntax.
 
 ## Basic example
@@ -15,7 +15,7 @@ page = html(
     )
 )
 ```
-Each HTML tag in TeaLeaf is represented by a Python function 
+Each HTML tag in TeaLeaf is represented by a Python function
 They all share the same pattern:
 ```Python
 div(children...)         # create a <div>
@@ -39,7 +39,7 @@ div("Hello").classes("card", "highlight")
 h1("Title").style(color="green", text_align="center")
 ```
 
-## Event handling 
+## Event handling
 
 Since TeaLeaf integrates with its reactivity layer, event attributes like onclick can be tied to Store actions or custom JavaScript code.
 
@@ -67,7 +67,7 @@ user = "Alb"
 div(f"Hello {user}!")  # produces <div>Hello Alb!</div>
 ```
 Lists of elements are supported:
-```Python 
+```Python
 div(
     [h2(f"Item {i}") for i in range(5)]
 )
@@ -87,11 +87,11 @@ TeaLeaf includes a few specialized helpers that map to common patterns:
 | header() ,  footer()    | semantic layout tags                |
 
 
-## Composition and reuse 
+## Composition and reuse
 
 You can define reusable components as simple Python functions:
 
-```Python 
+```Python
 def Card(title, content):
     return div(
         h2(title),
