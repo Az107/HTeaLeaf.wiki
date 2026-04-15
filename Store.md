@@ -1,5 +1,3 @@
-## Store
-
 HTeaLeaf introduces a reactive state layer inspired by modern frontend frameworks.  
 It allows you to define **global** or **user-specific** state directly in Python, and bind it to HTML components that update automatically when the state changes.
 
