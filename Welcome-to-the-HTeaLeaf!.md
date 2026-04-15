@@ -124,6 +124,9 @@ def index():
 - **[[Installation]]** — Requirements and setup
 - **[[Routing]]** — Defining routes and handlers
 - **[[State Management]]** — `Store`, `use_state`, and `LocalState`
+    - [[Store]]: Server side state
+    - [[Session]]
+    - [[LocalState]]: Client side state
 - **[[The @js Decorator]]** — Writing client-side logic in Python
 - **[[The .js Namespace]]** — Understanding the Python/JS boundary
 - **[[RenderContext]]** — How request isolation works
