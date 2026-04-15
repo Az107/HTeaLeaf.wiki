@@ -1,11 +1,3 @@
-The state in HTeaLeaf has three main layers:
-
-- **Store:** Server side state
-- **Session:** Session data stored in the server
-- **LocalState:** Local and volatile, allows local reactivity
-
----
-
 ## Store
 
 HTeaLeaf introduces a reactive state layer inspired by modern frontend frameworks.  
