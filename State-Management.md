@@ -1,36 +1,46 @@
-TeaLeaf introduces a reactive state layer inspired by modern frontend frameworks.  
+The state in HTeaLeaf has three main layers:
+
+- **Store:** Server side state
+- **Session:** Session data stored in the server
+- **LocalState:** Local and volatile, allows local reactivity
+
+---
+
+## Store
+
+HTeaLeaf introduces a reactive state layer inspired by modern frontend frameworks.  
 It allows you to define **global** or **user-specific** state directly in Python, and bind it to HTML components that update automatically when the state changes.
 
-TeaLeaf includes a full server-driven reactivity system built around three components:
-- `Store` — Global shared state
-- `AuthStore` — Per-user state bound to sessions
-- `SuperStore` — The orchestrator that connects and synchronizes stores through HTTP and JavaScript
+HTeaLeaf includes a full server-driven reactivity system built around three components:
+- `Store`: Global shared state
+- `AuthStore`: Per-user state bound to sessions
+- `SuperStore`: The orchestrator that connects and synchronizes stores through HTTP and JavaScript
 
 
-## What is a Store?
+#### What is a Store?
 
-A `Store` is a shared, reactive state container that lives on the server side and synchronizes with the client through TeaLeaf’s reactivity engine.
+A `Store` is a shared, reactive state container that lives on the server side and synchronizes with the client through HTeaLeaf’s reactivity engine.
 
 ```python
-from TeaLeaf.Magic.Store import Store
+from HTeaLeaf.State.Store import Store
 
 cstore = Store({"counter": 1})
 ```
 
-Each Store behaves like a reactive dictionary — you can read and modify values, and any UI elements bound via .react() automatically update when the data changes.
+Each Store behaves like a reactive dictionary you can read and modify values, and any UI elements bound via .react() automatically update when the data changes.
 
 ### Navigating store paths
 
-TeaLeaf stores can be accessed using path-like keys, similar to JSON pointers.
+HTeaLeaf stores can be accessed using path-like keys, similar to JSON pointers.
 This allows deep updates inside nested data structures such as lists or dictionaries.
 
 For example:
 ```Python 
 store = Store({"todo": [{"value": "Buy milk", "done": False}]})
 ```
-This is used by the JavaScript JSDO helper:
+This is used by the JavaScript JSCode helper:
 ```Python 
-store.do.update("todo/0/done", True)
+store.js.update("todo/0/done", True)
 ```
 
 ### Example: Reactive counter
@@ -78,11 +88,11 @@ Each logged-in user interacts with their own store content, persisted in memory 
 
 ## SuperStore: the orchestrator
 SuperStore acts as the reactivity controller for all stores.
-It connects them to the WSGI app and automatically registers endpoints for synchronization and data mutation.
+It connects them to the app and automatically registers endpoints for synchronization and data mutation.
 
 ```Python 
-from TeaLeaf.Magic.Store import SuperStore
-from TeaLeaf.Server.WSGI import WSGI
+from HTeaLeaf.State.Store import SuperStore
+from HTeaLeaf.Server.WSGI import WSGI
 
 app = WSGI()
 SuperStore(app)
@@ -90,7 +100,7 @@ SuperStore(app)
 Once initialized:
 - All Store and AuthStore instances become discoverable.
 - The framework exposes internal HTTP endpoints for reading and writing store data.
-- The JSDO objects (injected into the frontend) communicate with these endpoints.
+- The Store.js objects (injected into the frontend) communicate with these endpoints.
 
 You typically only need one SuperStore per application.
 
@@ -111,7 +121,6 @@ SuperStore:
 1. Parses the path (todo/0/done).
 2. Locates the right Store or AuthStore instance.
 3. Applies the mutation.
-4. Broadcasts the change to all connected clients using that store. (WIP)
 
 This allows fully reactive data flow over plain HTTP, no WebSockets required.
 
