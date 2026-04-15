@@ -97,7 +97,9 @@ pip install htealeaf
 ## Quick Example
  
 ```python
-from htealeaf import route, render, use_state, js
+from htealeaf.server import ASGI
+from HTeaLeaf.state import use_state
+from HTeaLeaf.js import js
 from htealeaf.elements import div, button, p
  
 count = use_state(0)
@@ -108,12 +110,11 @@ def increment():
  
 @route("/")
 def index():
-    return render(
+    return 
         div(
             p(f"Count: {count}"),
             button("Click me", onclick=increment)
         )
-    )
 ```
  
 ---
