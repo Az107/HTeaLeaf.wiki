@@ -17,7 +17,7 @@ HTeaLeaf includes a full server-driven reactivity system built around three comp
 - `SuperStore`: The orchestrator that connects and synchronizes stores through HTTP and JavaScript
 
 
-#### What is a Store?
+### What is a Store?
 
 A `Store` is a shared, reactive state container that lives on the server side and synchronizes with the client through HTeaLeaf’s reactivity engine.
 
@@ -29,7 +29,7 @@ cstore = Store({"counter": 1})
 
 Each Store behaves like a reactive dictionary you can read and modify values, and any UI elements bound via .react() automatically update when the data changes.
 
-### Navigating store paths
+#### Navigating store paths
 
 HTeaLeaf stores can be accessed using path-like keys, similar to JSON pointers.
 This allows deep updates inside nested data structures such as lists or dictionaries.
@@ -43,7 +43,7 @@ This is used by the JavaScript JSCode helper:
 store.js.update("todo/0/done", True)
 ```
 
-### Example: Reactive counter
+#### Example: Reactive counter
 
 ```Python 
 @app.route("/counter")
@@ -55,7 +55,7 @@ def counter():
     )
 ```
 
-##  AuthStore: per-user reactive state
+###  AuthStore: per-user reactive state
 
 AuthStore behaves just like Store, but each user session has its own isolated copy.
 ```Python 
@@ -86,7 +86,7 @@ def home(session):
 ```
 Each logged-in user interacts with their own store content, persisted in memory and linked to their session ID.
 
-## SuperStore: the orchestrator
+### SuperStore: the orchestrator
 SuperStore acts as the reactivity controller for all stores.
 It connects them to the app and automatically registers endpoints for synchronization and data mutation.
 
@@ -104,7 +104,7 @@ Once initialized:
 
 You typically only need one SuperStore per application.
 
-### How SuperStore works
+####  How SuperStore works
 When the client triggers an update, like:
 ```Python 
 store.do.update("todo/0/done", True)
@@ -124,7 +124,7 @@ SuperStore:
 
 This allows fully reactive data flow over plain HTTP, no WebSockets required.
 
-## Example: Complete setup
+### Example: Complete setup
 ```Python 
 from TeaLeaf.Magic.Store import SuperStore, Store, AuthStore
 from TeaLeaf.Server.Server import Session
@@ -143,7 +143,7 @@ todoStore = AuthStore(auth_session, {"todo": []})
 After this, globalStore and todoStore are automatically exposed and reactive.
 
 
-## Data flow summary
+### Data flow summary
 ```
 +-------------+       +----------------+       +---------------+
 |  Python App | <---> |  SuperStore    | <---> |  Client (JS)  |
