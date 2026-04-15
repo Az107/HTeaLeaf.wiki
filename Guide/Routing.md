@@ -1,64 +1,118 @@
-
+# Routing
+ 
 ## Server initialisation
-The entry point of any TeaLeaf app is the object server in any of its variants , currently `wsgi` is the recommended.
-
-TeaLeaf is compatible with CGI and WSGI
-
+ 
+The entry point of any HTeaLeaf app is the server object. HTeaLeaf supports three variants:
+ 
+| Variant | Notes |
+|---|---|
+| `ASGI` |  Async, works with Uvicorn / Hypercorn  |
+| `WSGI` |  Sync, works with Gunicorn / uWSGI |
+| `CGI` |  Legacy |
+ 
+### ASGI (recommended)
+ 
 ```python
-from TeaLeaf.Server.WSGI import WSGI
-
+from htealeaf.Server.ASGI import ASGI
+ 
+app = ASGI()
+ 
+application = app.asgi_app  # ASGI entrypoint
+```
+ 
+Run with any ASGI server, e.g. Uvicorn:
+ 
+```bash
+uvicorn myapp:application
+```
+ 
+### WSGI
+ 
+```python
+from htealeaf.Server.WSGI import WSGI
+ 
 app = WSGI()
-
+ 
 application = app.wsgi_app  # WSGI entrypoint
-
+ 
 if __name__ == "__main__":
     from wsgiref.simple_server import make_server
-
+ 
     with make_server("", 8000, application) as server:
         print("Serving on http://127.0.0.1:8000")
         try:
             server.serve_forever()
         except KeyboardInterrupt:
-           print("\rBye")
+            print("\rBye")
 ```
-This could be used with any WSGI server (like uvicorn) but for development proposes we will use the basic server that comes with python `wsgiref.simple_server`
-
-The object server manages:
-- Rute registry `@app.route`
-- Manage sessions
-- Expose the specific server functionality
-
-## Path declaration
-
-In TeaLead the routes are declared with the decorator `@app.route(path)`
-
-```Python 
+ 
+Regardless of variant, the server object manages:
+ 
+- Route registry
+- Session management
+- Server-specific functionality (WSGI entrypoint, CGI handlers, etc.)
+---
+ 
+## Registering routes
+ 
+HTeaLeaf offers two equivalent ways to register routes.
+ 
+### Decorator style
+ 
+```python
 @app.route("/hello")
 def hello():
     return "Hello World!"
 ```
-Each function route should return a valid http response: 
-- String
-- Dict (JSON)
-- Byte array
-- HTML object made with `TeaLead.Html.Elements`
-- Full HTTP tuple (status, headers, body)
-
+ 
+### Imperative style
+ 
+```python
+def hello():
+    return "Hello World!"
+ 
+app.add_path("/hello", hello)
+```
+ 
+Both approaches are equivalent. The decorator style is more concise for most cases; `add_path` is useful when routes are registered dynamically or assembled from a separate module.
+ 
+---
+ 
+## Return values
+ 
+Each route handler must return a valid HTTP response. Accepted types:
+ 
+| Type | Description |
+|---|---|
+| `str` | Plain text or HTML string |
+| `dict` | Serialised as JSON |
+| `bytes` | Raw byte response |
+| HTML element | Object built with `htealeaf.Html.Elements` |
+| `tuple` | Full HTTP response `(status, headers, body)` |
+ 
+---
+ 
 ## Path parameters
-Its posible to define dynamic paths with curly brackets {}:
-
-```Python 
+ 
+Dynamic segments are declared with curly braces `{}` and injected as function arguments:
+ 
+```python
 @app.route("/hello/{name}")
 def greet(name):
-    return f"Hello {name}!"
+    return f"Hello, {name}!"
 ```
-This will inject the arguments from the path to the function.
-and when /hello/John is called it will return "Hello John"
-
-## req access
-The function route could also receive a argument req: HttpRequest
-
-```Python 
+ 
+A request to `/hello/John` returns `Hello, John!`.
+ 
+---
+ 
+## Accessing the request
+ 
+Add a `req: HttpRequest` argument to receive the full request object:
+ 
+```python
+from htealeaf.Server.Server import HttpRequest
+ 
 @app.route("/echo")
 def echo(req: HttpRequest):
     return {
@@ -68,16 +122,35 @@ def echo(req: HttpRequest):
         "json": req.json(),
     }
 ```
-
+ 
+---
+ 
 ## Routes with session
-For functions that needs to access the user session , simply add `session: Session` to the arguments of the function 
-
-```Python 
-from TeaLeaf.Server.Server import Session
-
+ 
+Add a `session: Session` argument to access the user's session:
+ 
+```python
+from htealeaf.Server.Server import Session
+ 
 @app.route("/profile")
 def profile(session: Session):
     if session.has("userName"):
-        return f"Welcome {session['userName']}"
+        return f"Welcome, {session['userName']}"
     return "Please log in"
+```
+ 
+HTeaLeaf injects `req` and `session` by inspecting the handler's argument annotations, you only declare what you need.
+ 
+---
+ 
+## Combining arguments
+ 
+Path parameters, `req`, and `session` can be combined freely:
+ 
+```python
+@app.route("/user/{id}/settings")
+def user_settings(id, session: Session):
+    if not session.has("userName"):
+        return "Unauthorized", 401
+    return f"Settings for user {id}"
 ```
