@@ -37,7 +37,7 @@ HTeaLeaf renders routes server-side and injects only the JavaScript that your `@
 The `@js` decorator marks a Python function for transpilation to JavaScript. HTeaLeaf's AST transformer rewrites Python variable names to their stable JS identifiers before compilation, so you write Python and get correct JS.
  
 ```python
-from htealeaf import js, use_state
+from HTeaLeaf import js, use_state
  
 counter = use_state(0)
  
@@ -89,7 +89,7 @@ HTeaLeaf/
 ## Installation
  
 ```bash
-pip install htealeaf
+pip install HTeaLeaf
 ```
  
 ---
@@ -97,10 +97,10 @@ pip install htealeaf
 ## Quick Example
  
 ```python
-from htealeaf.server import ASGI
+from HTeaLeaf.server import ASGI
 from HTeaLeaf.state import use_state
 from HTeaLeaf.js import js
-from htealeaf.elements import div, button, p
+from HTeaLeaf.elements import div, button, p
  
 count = use_state(0)
  

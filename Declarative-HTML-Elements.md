@@ -1,21 +1,21 @@
-TeaLeaf provides a **declarative Python API** for building HTML pages — no templates, no strings.
+HTeaLeaf provides a **declarative Python API** for building HTML pages — no templates, no strings.
 Each HTML tag is represented by a Python function, and attributes, styles, or child elements are defined using a clean, chainable syntax.
 
 ## Basic example
 
 ```python
-from TeaLeaf.Html.Elements import html, head, body, h1, div, button
+from HTeaLeaf.Elements import html, head, body, h1, div, button
 
 page = html(
     head(),
     body(
-        h1("Welcome to TeaLeaf!"),
+        h1("Welcome to HTeaLeaf!"),
         div("This content is rendered from Python."),
         button("Click me!")
     )
 )
 ```
-Each HTML tag in TeaLeaf is represented by a Python function
+Each HTML tag in HTeaLeaf is represented by a Python function
 They all share the same pattern:
 ```Python
 div(children...)         # create a <div>
@@ -33,7 +33,7 @@ input().attr(name="email", placeholder="Enter your email")
 ```
 
 ## Classes and style
-TeaLeaf makes it easy to assign classes or inline styles:
+HTeaLeaf makes it easy to assign classes or inline styles:
 ```Python
 div("Hello").classes("card", "highlight")
 h1("Title").style(color="green", text_align="center")
@@ -41,18 +41,18 @@ h1("Title").style(color="green", text_align="center")
 
 ## Event handling
 
-Since TeaLeaf integrates with its reactivity layer, event attributes like onclick can be tied to Store actions or custom JavaScript code.
+Since HTeaLeaf integrates with its reactivity layer, event attributes like onclick can be tied to Store actions or custom JavaScript code.
 
 ```Python
-from TeaLeaf.Magic.MagicComponent import rButton
-from TeaLeaf.Magic.Store import Store
+from HTeaLeaf.Estate import button
+from HTeaLeaf.State import Store
 
 store = Store({"counter": 0})
 
 div(
-    rButton("-").attr(onclick=store.do.update("counter", -1)),
+    button("-").attr(onclick=store.js.update("counter", -1)),
     h1(store.react("counter")),
-    rButton("+").attr(onclick=store.do.update("counter", 1)),
+    button("+").attr(onclick=store.js.update("counter", 1)),
 )
 ```
 
@@ -75,7 +75,7 @@ div(
 
 ## Common helpers
 
-TeaLeaf includes a few specialized helpers that map to common patterns:
+HTeaLeaf includes a few specialized helpers that map to common patterns:
 
 | Function                | Description                         |
 |-------------------------|-------------------------------------|
@@ -102,7 +102,7 @@ def Card(title, content):
 def home():
     return html(
         body(
-            Card("Welcome", "This is a TeaLeaf component."),
+            Card("Welcome", "This is a HTeaLeaf component."),
             Card("Info", "Reusable and declarative!")
         )
     )

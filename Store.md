@@ -49,8 +49,8 @@ def counter():
 
 AuthStore behaves just like Store, but each user session has its own isolated copy.
 ```Python 
-from TeaLeaf.Magic.Store import AuthStore
-from TeaLeaf.Server.Server import Session
+from HTeaLeaf.Magic.Store import AuthStore
+from HTeaLeaf.Server.Server import Session
 
 def auth_session(session: Session):
     if session.has("userName"):
@@ -116,9 +116,9 @@ This allows fully reactive data flow over plain HTTP, no WebSockets required.
 
 ### Example: Complete setup
 ```Python 
-from TeaLeaf.Magic.Store import SuperStore, Store, AuthStore
-from TeaLeaf.Server.Server import Session
-from TeaLeaf.Server.WSGI import WSGI
+from HTeaLeaf.Magic.Store import SuperStore, Store, AuthStore
+from HTeaLeaf.Server.Server import Session
+from HTeaLeaf.Server.WSGI import WSGI
 
 app = WSGI()
 SuperStore(app)  # register the orchestrator

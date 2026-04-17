@@ -13,7 +13,7 @@ The entry point of any HTeaLeaf app is the server object. HTeaLeaf supports thre
 ### ASGI (recommended)
  
 ```python
-from htealeaf.Server.ASGI import ASGI
+from HTeaLeaf.Server.ASGI import ASGI
  
 app = ASGI()
  
@@ -29,7 +29,7 @@ uvicorn myapp:application
 ### WSGI
  
 ```python
-from htealeaf.Server.WSGI import WSGI
+from HTeaLeaf.Server.WSGI import WSGI
  
 app = WSGI()
  
@@ -87,7 +87,7 @@ Each route handler must return a valid HTTP response. Accepted types:
 | `str` | Plain text or HTML string |
 | `dict` | Serialised as JSON |
 | `bytes` | Raw byte response |
-| HTML element | Object built with `htealeaf.Html.Elements` |
+| HTML element | Object built with `HTeaLeaf.Html.Elements` |
 | `tuple` | Full HTTP response `(status, headers, body)` |
  
 ---
@@ -111,7 +111,7 @@ A request to `/hello/John` returns `Hello, John!`.
 Add a `req: HttpRequest` argument to receive the full request object:
  
 ```python
-from htealeaf.Server.Server import HttpRequest
+from HTeaLeaf.Server.Server import HttpRequest
  
 @app.route("/echo")
 def echo(req: HttpRequest):
@@ -130,7 +130,7 @@ def echo(req: HttpRequest):
 Add a `session: Session` argument to access the user's session:
  
 ```python
-from htealeaf.Server.Server import Session
+from HTeaLeaf.Server.Server import Session
  
 @app.route("/profile")
 def profile(session: Session):
