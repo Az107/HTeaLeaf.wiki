@@ -127,8 +127,7 @@ def index():
     - [[Store]]: Server side state
     - [[Session]]
     - [[LocalState]]: Client side state
-- **[[The @js Decorator]]** — Writing client-side logic in Python
-- **[[The .js Namespace]]** — Understanding the Python/JS boundary
+- **[[JSCode and JS from Python]]** — Writing client-side logic in Python
 - **[[RenderContext]]** — How request isolation works
 - **[[Auto-injection]]** — How JS and state reach the `<head>`
 - **[[HTeaPot Integration]]** — Running with the HTeaPot HTTP server
