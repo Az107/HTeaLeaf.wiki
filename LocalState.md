@@ -1,4 +1,3 @@
-# LocalState
 
 `LocalState` represents **client-side reactive state** — values that live in the page until it is reloaded, with no server round-trip involved.
 
