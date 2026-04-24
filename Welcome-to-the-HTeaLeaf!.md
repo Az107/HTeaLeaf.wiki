@@ -97,19 +97,19 @@ pip install HTeaLeaf
 ## Quick Example
  
 ```python
-from HTeaLeaf.server import ASGI
-from HTeaLeaf.state import use_state
+from HTeaLeaf import HTeaLeaf, adapters use_state
 from HTeaLeaf.js import js
 from HTeaLeaf.elements import div, button, p
- 
-count = use_state(0)
- 
-@js
-def increment():
-    count.js.update(count + 1)
+
  
 @route("/")
 def index():
+    count = use_state(0)
+    
+    @js
+    def increment():
+        count.js.update(count + 1)
+        
     return 
         div(
             p(f"Count: {count}"),
@@ -130,7 +130,6 @@ def index():
 - **[[JSCode and JS from Python]]** — Writing client-side logic in Python
 - **[[RenderContext]]** — How request isolation works
 - **[[Auto-injection]]** — How JS and state reach the `<head>`
-- **[[HTeaPot Integration]]** — Running with the HTeaPot HTTP server
 - **[[Contributing]]** — How to contribute to HTeaLeaf
 ---
  

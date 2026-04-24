@@ -16,7 +16,7 @@ HTeaLeaf offers two distinct mechanisms for this, each with different power and 
 It can be used anywhere inside HTeaLeaf elements, event handlers, or custom scripts.
 
 ```python
-from HTeaLeaf.Magic.Common import JSCode
+from HTeaLeaf.JS import JSCode
 
 document = JSCode("document")
 

@@ -12,7 +12,7 @@ HTeaLeaf includes a full server-driven reactivity system built around three comp
 A `Store` is a shared, reactive state container that lives on the server side and synchronizes with the client through HTeaLeaf’s reactivity engine.
 
 ```python
-from HTeaLeaf.State.Store import Store
+from HTeaLeaf import Store
 
 cstore = Store({"counter": 1})
 ```
@@ -39,9 +39,9 @@ store.js.update("todo/0/done", True)
 @app.route("/counter")
 def counter():
     return div(
-        rButton("-").attr(onclick=cstore.do.update("counter", -1)),
+        button("-").attr(onclick=cstore.js.update("counter", -1)),
         h3(cstore.react("counter")),
-        rButton("+").attr(onclick=cstore.do.update("counter", 1)),
+        button("+").attr(onclick=cstore.js.update("counter", 1)),
     )
 ```
 
@@ -49,8 +49,7 @@ def counter():
 
 AuthStore behaves just like Store, but each user session has its own isolated copy.
 ```Python 
-from HTeaLeaf.Magic.Store import AuthStore
-from HTeaLeaf.Server.Server import Session
+from HTeaLeaf import AuthStore, Session
 
 def auth_session(session: Session):
     if session.has("userName"):
@@ -71,7 +70,7 @@ def home(session):
 
     return div(
         [elementoCompra(idx, t) for idx, t in enumerate(todoStore.auth(session).read("todo"))],
-        button("Add Task").attr(onclick=JSCode(todoStore.do.set("todo", {"done": false, "value": val}))
+        button("Add Task").attr(onclick=todoStore.js.set("todo", {"done": false, "value": val}))
     )
 ```
 Each logged-in user interacts with their own store content, persisted in memory and linked to their session ID.
@@ -81,10 +80,9 @@ SuperStore acts as the reactivity controller for all stores.
 It connects them to the app and automatically registers endpoints for synchronization and data mutation.
 
 ```Python 
-from HTeaLeaf.State.Store import SuperStore
-from HTeaLeaf.Server.WSGI import WSGI
+from HTeaLeaf import SuperStore, HTeaLeaf, adapters
 
-app = WSGI()
+app = HTeaLeaf(adapters.WSGI)
 SuperStore(app)
 ```
 Once initialized:
@@ -97,7 +95,7 @@ You typically only need one SuperStore per application.
 ####  How SuperStore works
 When the client triggers an update, like:
 ```Python 
-store.do.update("todo/0/done", True)
+store.js.update("todo/0/done", True)
 ```
 translated in the frontend to:
 ```js
@@ -116,11 +114,9 @@ This allows fully reactive data flow over plain HTTP, no WebSockets required.
 
 ### Example: Complete setup
 ```Python 
-from HTeaLeaf.Magic.Store import SuperStore, Store, AuthStore
-from HTeaLeaf.Server.Server import Session
-from HTeaLeaf.Server.WSGI import WSGI
+from HTeaLeaf import SuperStore, Store, AuthStore, HTeaLeaf, adapters
 
-app = WSGI()
+app = HTeaLeaf(adapters.WSGI)
 SuperStore(app)  # register the orchestrator
 
 globalStore = Store({"counter": 0})

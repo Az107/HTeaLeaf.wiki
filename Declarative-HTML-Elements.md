@@ -44,8 +44,8 @@ h1("Title").style(color="green", text_align="center")
 Since HTeaLeaf integrates with its reactivity layer, event attributes like onclick can be tied to Store actions or custom JavaScript code.
 
 ```Python
-from HTeaLeaf.Estate import button
-from HTeaLeaf.State import Store
+from HTeaLeaf.Element import button
+from HTeaLeaf import Store
 
 store = Store({"counter": 0})
 

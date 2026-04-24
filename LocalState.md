@@ -10,7 +10,7 @@ When a `LocalState` value changes, every part of the DOM that references it upda
 Use `use_state()` inside a route handler to declare a local state value:
 
 ```python
-from HTeaLeaf.JS import use_state
+from HTeaLeaf import use_state
 
 def Home():
     counter = use_state(0)
@@ -45,7 +45,7 @@ Any subsequent call to `.set()` on the state will update all nodes that contain 
 The same placeholder mechanism works inside attributes:
 
 ```python
-input_("number").attr(value=counter)
+input("number").attr(value=counter)
 # renders as <input value="{{counter_a1b2}}"> → hydrated to <input value="0">
 ```
 
