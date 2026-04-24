@@ -13,32 +13,30 @@ The entry point of any HTeaLeaf app is the server object. HTeaLeaf supports thre
 ### ASGI (recommended)
  
 ```python
-from HTeaLeaf.Server.ASGI import ASGI
+from HTeaLeaf import HTeaLeaf, adapters
  
-app = ASGI()
+app = HTeaLeaf(adapters.ASGI)
  
-application = app.asgi_app  # ASGI entrypoint
 ```
  
 Run with any ASGI server, e.g. Uvicorn:
  
 ```bash
-uvicorn myapp:application
+uvicorn myapp:app
 ```
  
 ### WSGI
  
 ```python
-from HTeaLeaf.Server.WSGI import WSGI
+from HTeaLeaf import HTeaLeaf, adapters
  
-app = WSGI()
+app = HTeaLeaf(adapters.WSGI)
  
-application = app.wsgi_app  # WSGI entrypoint
  
 if __name__ == "__main__":
     from wsgiref.simple_server import make_server
  
-    with make_server("", 8000, application) as server:
+    with make_server("", 8000, app) as server:
         print("Serving on http://127.0.0.1:8000")
         try:
             server.serve_forever()
@@ -108,13 +106,13 @@ A request to `/hello/John` returns `Hello, John!`.
  
 ## Accessing the request
  
-Add a `req: HttpRequest` argument to receive the full request object:
+Add a `req: Request` argument to receive the full request object:
  
 ```python
-from HTeaLeaf.Server.Server import HttpRequest
+from HTeaLeaf.Server.Http import Request
  
 @app.route("/echo")
-def echo(req: HttpRequest):
+def echo(req: Request):
     return {
         "method": req.method,
         "path": req.path,
@@ -130,7 +128,7 @@ def echo(req: HttpRequest):
 Add a `session: Session` argument to access the user's session:
  
 ```python
-from HTeaLeaf.Server.Server import Session
+from HTeaLeaf.Server import Session
  
 @app.route("/profile")
 def profile(session: Session):
