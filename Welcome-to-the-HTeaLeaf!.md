@@ -2,20 +2,24 @@
  
 > *"Hoja de HyperTe"* — A Python server-side rendering framework with selective Python-to-JavaScript compilation.
  
-HTeaLeaf is an opinionated Python web framework that collapses architectural decision space. Instead of a collection of utilities, it gives you a **coherent mental model**: state management, rendering strategy, and backend integration working together from the start.
- 
-Part of the tea-themed open-source ecosystem by [Az107](https://github.com/Az107), alongside **HTeaPot** (Rust HTTP server) and **Cafetera**. The "H" prefix references HTTP and the classic 418 *I'm a Teapot* status code.
+HTeaLeaf is an opinionated Python web framework. It has clear opinions about where state lives (the server), how the DOM updates (server-authoritative reconciliation), and where the Python/JS boundary sits (explicit, in your code). 
  
 ---
  
 ## Why HTeaLeaf?
  
-Most web frameworks hand you a toolkit and leave the architecture to you. HTeaLeaf takes the opposite approach: **opinionated constraints are a feature, not a limitation**.
+### One language, one codebase.
+HTeaLeaf lets you build full web applications in pure Python: components, state, interactivity and all. No context switching, no separate frontend build step, no state synchronization between client and server.
+When you need JavaScript, it's there: via transpiled Python, raw JS blocks, external files, or CDNs. 
  
 - **One rendering model.** Server-side rendering with surgical, opt-in client interactivity — no hydration mismatch, no bundle bloat by default.
-- **One state model.** `Store` for module-level shared state, `LocalState` / `use_state()` for route-scoped state. The rules are strict and intentional.
+- **Reusable components.** Components are plain Python functions. Share them across routes, compose them, pass arguments. it's just Python.
+- **One state model.** `Store` for module-level shared state, `LocalState` / `use_state()` for frontend state.
 - **Explicit Python/JS boundary.** The `.js` namespace on state objects makes the compilation boundary visible in your code. `store.update(...)` runs at render time (Python). `store.js.update(...)` compiles to JavaScript and runs in the browser.
-- **LLM-friendly by design.** Low implicit behavior means code-generation tools perform better. Constrained frameworks thrive in an LLM-assisted world.
+
+
+Components as plain Python functions make HTeaLeaf code easy to read, write, and generate.
+
 ---
  
 ## Core Concepts
@@ -74,9 +78,10 @@ HTeaLeaf/
 │  └─ Component # Core HTML component class
 ├─ Server/
 │  ├─ Server # Server core logic
-│  ├─ WSGI # WSGI adapter
-│  ├─ ASGI # ASGI adapter
-│  └─ CGI # CGI adapter
+│  └─ Adapter
+│     ├─ WSGI # WSGI adapter
+│     ├─ ASGI # ASGI adapter
+│     └─ CGI # CGI adapter
 ├─ JS/
 │  ├─ js # @JS decorator
 │  ├─ JSCode 
@@ -97,12 +102,13 @@ pip install HTeaLeaf
 ## Quick Example
  
 ```python
-from HTeaLeaf import HTeaLeaf, adapters use_state
+from HTeaLeaf import htealeaf, adapters use_state
 from HTeaLeaf.js import js
 from HTeaLeaf.elements import div, button, p
 
+app = htealeaf()
  
-@route("/")
+@app.route("/")
 def index():
     count = use_state(0)
     
